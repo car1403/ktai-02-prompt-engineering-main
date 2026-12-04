@@ -3,7 +3,7 @@
 # API 키와 모델 ID는 02 최상위 .env에서 읽습니다.
 from api import call_model
 
-provider = "gemini"  # openai, gemini, qwen, kt 중 준비된 모델을 선택합니다.
+provider = "lg"  # openai, gemini, qwen, kt 중 준비된 모델을 선택합니다.
 
 question = """
 앱 점검은 12월 8일에 진행하기로 했다. 
@@ -19,6 +19,7 @@ instructions = """
 제안과 확정 결정을 구분하고 확정된 일만 표에 넣으세요. 
 없는 정보는 미정으로 쓰세요. 
 날짜를 추측하지 마세요.
+</think>내용과 영문은 출력 하지말아줘 제발 부탁이야
 """
 
 print("\n실행 모드: 실제 LLM")
