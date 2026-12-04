@@ -106,8 +106,10 @@ def generate(provider, prompt, example, instructions=""):
         port = os.environ.get("OLLAMA_PORT", "11434")
         if not port.isascii() or not port.isdecimal() or len(port) > 5 or not 1 <= int(port) <= 65535:
             raise SystemExit("OLLAMA_PORT에는 1~65535 사이의 포트 번호를 넣으세요.")
-        payload = {"model": model, "prompt": prompt, "system": instructions,
+        payload = {"model": model, "prompt": prompt, "system": instructions, #"think": False,
                    "stream": False, "options": {"num_predict": 1200}}
+        if provider == "lg":
+            payload["think"] = False
         request = Request(
             f"http://127.0.0.1:{port}/api/generate",
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
